@@ -6,37 +6,13 @@ local opts = {}
 -- ===============================================
 -- This searches if radian (an enhanced client for R) is installed
 -- https://github.com/randy3k/radian
-local no_lockfile = vim.fn.filereadable("renv.lock") ~= 1
-local no_profile = vim.fn.filereadable(".Rprofile") ~= 1
--- HACK: I messed up my radian installation and now R is failing to start here
--- Remove the `false` once I get it figured out -_-
-local okay_for_radian = false -- no_lockfile or no_profile
-if vim.fn.executable("radian") == 1 and okay_for_radian then
-  vim.notify(
-    "using radian; no lockfile: "
-      .. tostring(no_lockfile)
-      .. " no profile: "
-      .. tostring(no_profile),
-    1, -- 1: DEBUG, 2: INFO
-    { title = "radian" }
-  )
-  -- TODO: find a way to use this for radian, because this will make it work.
-  -- DYLD_INSERT_LIBRARIES=/Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libR.dylib radian
-  -- https://github.com/randy3k/radian/issues/439#issuecomment-2878105484
+if vim.fn.executable("radian") == 1 then
   opts.R_app = "radian"
   opts.R_cmd = "R"
   opts.hl_term = false
   opts.R_args = {}
   opts.bracketed_paste = true
 else
-  vim.notify(
-    "using base R; no lockfile: "
-      .. tostring(no_lockfile)
-      .. " no profile: "
-      .. tostring(no_profile),
-    1, -- 1: DEBUG, 2: INFO
-    { title = "R" }
-  )
   -- Default arguments on start
   opts.R_args = { "--no-save", "--no-restore" }
 end
